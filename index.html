@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Interactive research companion for drug–microbe interactions in autism-associated gut bacteria: ensemble model predictions, validation benchmarks, growth assays, and curated literature.">
+  <meta property="og:title" content="ASD Drug–Microbiome Atlas">
+  <meta property="og:description" content="Explore how drugs affect gut bacteria studied in autism spectrum disorder (ASD), from model predictions to laboratory measurements and human studies.">
+  <meta property="og:type" content="website">
+  <meta name="robots" content="index,follow">
+  <link rel="icon" href="./atlas-symbol.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./atlas.css">
+  <script src="./atlas-data.js" defer></script>
+  <script src="./study-data.js" defer></script>
+  <script src="./literature-data.js" defer></script>
+  <script src="./research-data.js" defer></script>
+  <script src="./pair-report.js" defer></script>
+  <script src="./evidence-tables.js" defer></script>
+  <script src="./catalogue-data.js" defer></script>
+  <script src="./pair-measurements.js" defer></script>
+  <script src="./review-library.js" defer></script>
+  <script src="./pair-sources.js" defer></script>
+  <script src="./pair-dossier.js" defer></script>
+  <script src="./site.js" defer></script>
+  <script src="./pair-explorer.js" defer></script>
+  <title>ASD Drug–Microbiome Atlas</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="top"><div class="wrap top-inner">
+    <a class="brand" href="#project"><img src="./atlas-symbol.svg" width="42" height="42" alt=""><span>ASD Drug–Microbiome Atlas</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#project" data-route="project" aria-current="page">Overview</a>
+      <a href="#evidence" data-route="evidence">Drug–Microbe Explorer</a>
+      <a href="#models" data-route="models">Strain Models</a>
+      <a href="#literature" data-route="literature">Literature &amp; Cohorts</a>
+    </nav>
+    <a href="https://github.com/mmetalab/asd-drug-microbe-atlas" class="source-link" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+  </div></header>
+  <noscript>Enable JavaScript to explore the atlas.</noscript>
+  <main class="wrap" id="main" tabindex="-1">
+    <section id="project" data-page aria-labelledby="overview-title">
+      <div class="overview-header">
+        <div class="overview-copy">
+          <h1 id="overview-title">Drug responses in<br>autism-associated<br><em>gut bacteria</em></h1>
+          <p>Explore how drugs affect gut bacteria studied in autism spectrum disorder (ASD), from model predictions to laboratory measurements and human studies.</p>
+          <div class="hero-actions">
+            <a class="primary" href="#evidence">Explore drug–microbe pairs <span aria-hidden="true">→</span></a>
+            <a href="#models" class="text-link">Browse strain models</a>
+          </div>
+        </div>
+        <img class="specimen" src="./atlas-plate.svg" width="600" height="445" alt="">
+      </div>
+      <dl class="study-facts">
+        <div><a class="fact-link" href="#literature?topic=asd"><dt><svg viewBox="0 0 28 28"><path d="M5 6H3v18h16v-2M8 3h12l5 5v12H8zM19 3v6h6M12 12h9M12 16h6"/></svg>ASD microbiome studies</dt><dd>24</dd></a></div>
+        <div><a class="fact-link" href="#models"><dt><svg viewBox="0 0 28 28"><g transform="rotate(-41 14 14)"><rect x="4" y="8" width="20" height="12" rx="6"/><path d="M2 14h2m20 0h2M8 6v2m6-3v3m6-2v2M8 20v2m6-2v3m6-3v2M9 13h.5m4 3h1m4-4h.5"/></g></svg>Bacterial strains</dt><dd id="strain-total">13</dd></a></div>
+        <div><a class="fact-link" href="#models?view=external"><dt><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="10.5"/><path d="m9 14 3.5 3.5 6-7"/></svg>External validation pairs</dt><dd id="external-total">102</dd></a></div>
+        <div><a class="fact-link" href="#evidence?drug=Risperidone&amp;taxon=Roseburia%20intestinalis"><dt><svg viewBox="0 0 28 28"><path d="M3 3v21h22M6 19c4 0 6-1 8-6s4-7 11-7M6 20c5 0 7 0 10-3s4-3 9-3"/></svg>Growth assay pairs</dt><dd id="assay-total">12</dd></a></div>
+      </dl>
+      <div class="overview-lower">
+        <section><h2>Featured pairs</h2>
+          <div id="featured-pairs"><p class="loading-state">Loading featured pairs…</p></div>
+        </section>
+        <section><div class="section-line"><h2>Study workflow</h2><a href="./study-workflow.pdf" target="_blank" rel="noopener">Open PDF ↗</a></div>
+          <a class="workflow" href="./study-workflow.pdf" target="_blank" rel="noopener">
+            <img src="./study-workflow.png" width="2800" height="2052" alt="Study workflow: gut microbiome meta-analysis, ensemble modelling and validation of drug–microbe interactions.">
+          </a>
+        </section>
+      </div>
+      <section class="overview-strains" aria-labelledby="overview-strains-title">
+        <div class="section-line">
+          <h2 id="overview-strains-title">13 Modeled ASD Strains</h2>
+          <a href="#models">Open Strain Models →</a>
+        </div>
+        <p class="section-sub">Ensemble classifiers trained per strain using chemical descriptors and microbial protein features. Select any strain to inspect its ROC/PR validation benchmarks or explore compound interactions.</p>
+        <div id="overview-strain-grid" class="strain-grid"><p class="loading-state">Loading strain models…</p></div>
+      </section>
+    </section>
+    <section id="evidence" data-page aria-labelledby="pair-page-title" hidden>
+      <header class="page-head"><h1 id="pair-page-title">Drug–Microbe Explorer</h1>
+        <div class="page-actions">
+          <a id="pair-model-link" class="action-btn" href="#models">Strain model →</a>
+          <button type="button" id="pair-share" class="action-btn" title="Copy direct link to this drug–microbe pair"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 12 12 8m-5 1-1.5 1.5a3.5 3.5 0 0 0 5 5L12 14m-1-5 1.5-1.5a3.5 3.5 0 0 1 5 5L16 14"/></svg><span id="pair-share-label">Copy link</span></button>
+          <span id="pdf-status" class="pdf-status" hidden aria-live="polite">Preparing PDF…</span>
+          <a id="pair-export" hidden download><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 12v5h14v-5"/></svg>Download PDF</a>
+        </div>
+      </header>
+      <form class="pair-picker" id="pair-search" aria-label="Find drug–microbe evidence">
+        <label>Bacterial species or strain<select id="pair-taxon"></select></label>
+        <label>Drug name or DrugBank ID<input type="search" id="pair-drug" list="pair-drugs" required maxlength="140" placeholder="e.g. Amoxicillin or DB01060" autocomplete="off"><datalist id="pair-drugs"></datalist></label>
+        <button id="pair-submit" class="primary" type="submit"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6.2"/><path d="m13 13 5 5"/></svg>Search evidence</button>
+      </form>
+      <p id="pair-message" role="status"></p>
+      <div id="pair-report" aria-live="polite"><p class="loading-state">Loading drug–microbe dossier…</p></div>
+    </section>
+    <section id="models" data-page aria-labelledby="models-title" hidden>
+      <header class="page-head">
+        <div>
+          <h1 id="models-title">Strain Models</h1>
+          <p class="page-lead">Ensemble machine-learning predictions, internal cross-validation, and independent external validation across 13 ASD-associated gut bacterial strains.</p>
+        </div>
+        <div class="page-actions">
+          <a id="model-explore-link" class="action-btn" href="#evidence">Open in Drug–Microbe Explorer →</a>
+        </div>
+      </header>
+      <div id="strain-pills" class="strain-pills" role="group" aria-label="Select modeled bacterial strain"></div>
+      <div id="app">
+        <section id="results" class="result" aria-labelledby="strain-name">
+          <div class="result-head">
+            <div>
+              <h2 id="strain-name"></h2>
+              <p id="strain-summary" class="strain-meta"></p>
+            </div>
+            <div class="result-controls">
+              <label id="strain-control"><span class="visually-hidden">Modeled strain</span><select id="model-strain" aria-label="Modeled bacterial strain"></select></label>
+              <label id="feature-control"><span class="visually-hidden">Model features</span><select id="feature"></select></label>
+              <span id="fixed-feature" hidden>Drug features</span>
+            </div>
+          </div>
+          <div class="views" role="group" aria-label="Strain results">
+            <button type="button" data-view="predictions" aria-pressed="true">Predictions</button>
+            <button type="button" data-view="internal" aria-pressed="false">Internal validation</button>
+            <button type="button" data-view="external" aria-pressed="false" hidden>External validation</button>
+          </div>
+          <div id="content" class="surface"></div>
+        </section>
+      </div>
+    </section>
+    <section id="literature" data-page aria-labelledby="literature-title" hidden>
+      <div class="page-head literature-heading">
+        <h1 id="literature-title">Literature &amp; Cohorts</h1>
+        <details class="pubmed-menu" id="pubmed-menu">
+          <summary>PubMed search</summary>
+          <div>
+            <a id="original-query" target="_blank" rel="noopener">Original query &#8599;</a>
+            <a id="update-query" target="_blank" rel="noopener">Recent drug–microbe publications &#8599;</a>
+            <a id="asd-query" target="_blank" rel="noopener">ASD and gut microbiome &#8599;</a>
+          </div>
+        </details>
+      </div>
+      <section class="evidence-overview" aria-label="Catalogue statistics">
+        <div class="topic-overview"><div class="topic-ring" id="topic-ring"><strong id="topic-total"></strong><span>publications</span></div><div><h2>Research topics</h2><div id="topic-buttons" class="chart-keys"></div></div></div>
+        <div class="type-overview"><h2>Study designs</h2><div id="type-bars" class="type-bars"></div></div>
+      </section>
+        <div class="paper-catalogue">
+          <div class="combination-search" aria-label="Combined evidence search">
+            <label>Medication or class<input id="paper-drug" type="search" placeholder="e.g. antipsychotics" maxlength="90"></label>
+            <label>Microbial taxon<input id="paper-taxon" type="search" placeholder="e.g. Akkermansia" maxlength="90"></label>
+            <label class="asd-check"><input id="paper-asd" type="checkbox"> ASD studies only</label>
+            <a id="combined-query" target="_blank" rel="noopener">Run search in PubMed &#8599;</a>
+          </div>
+          <div class="tools literature-tools">
+            <input type="search" id="paper-search" aria-label="Search literature" placeholder="Title, author, journal or PMID" autocomplete="off">
+            <select id="paper-topic" aria-label="Research topic"><option value="">All topics</option><option value="joint">ASD, medication &amp; microbiome</option><option value="asd">ASD &amp; microbiome</option><option value="drug">Drug–microbe interactions</option></select>
+            <select id="paper-type" aria-label="Study type">
+              <option value="">All study types</option>
+              <option value="growth">Single-strain growth</option>
+              <option value="community">Community response</option>
+              <option value="mechanism">Mechanism</option>
+              <option value="human">Human studies</option>
+              <option value="modelling">Modelling</option>
+            </select>
+            <select id="paper-sort" aria-label="Sort literature">
+              <option value="recent">Newest first</option>
+              <option value="oldest">Oldest first</option>
+            </select>
+          </div>
+          <p class="catalogue-status" id="paper-count" role="status"></p><button type="button" id="reset-papers" hidden>Clear filters</button>
+          <ol class="papers" id="papers"></ol>
+          <details class="companion-records" open><summary>Findings from community and human ASD cohort studies</summary><ul id="study-notes"></ul></details>
+        </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><strong>ASD Drug–Microbiome Atlas</strong><span>Static research companion · 13 modeled strains · 31 curated publications · For research use only</span></div></footer>
+</body>
+</html>

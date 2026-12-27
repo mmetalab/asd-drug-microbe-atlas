@@ -1,0 +1,135 @@
+:root { --atlas-navy:#152f4a; --atlas-blue:#175e9b; --atlas-rule:#ccd9e3; --atlas-muted:#465e72; }
+#project .overview-header { border:0; border-bottom:1px solid var(--atlas-rule); background:linear-gradient(105deg,#f0f6fa,#fff 80%); border-radius:0; }
+#project .overview-header h1,#evidence h1 { font-family:Georgia,"Times New Roman",serif; font-weight:400; color:var(--atlas-navy); line-height:1.07; letter-spacing:-.035em; }
+#project .overview-header h1 { max-width:17ch; }
+#project .overview-paths { gap:0; border-top:1px solid var(--atlas-rule); }
+#project .overview-paths a { background:white; border:0; border-radius:0; border-bottom:2px solid var(--atlas-rule); padding:22px 24px; }
+#project .overview-paths a+a { border-left:1px solid var(--atlas-rule); }
+#project .overview-paths a:hover { background:#f3f7fb; border-bottom-color:var(--atlas-blue); }
+#project .overview-paths strong { color:var(--atlas-navy); font:600 1.15rem/1.4 var(--sans); }
+#evidence { max-width:1140px; margin:0 auto; padding:clamp(24px,4vw,55px) 0; color:var(--atlas-navy); font-family:var(--sans); }
+.pair-intro h1 { font-size:clamp(2.05rem,4.2vw,3.6rem); margin:0 0 .55rem; }
+.pair-intro p,.human-context>p,.setting,.no-pair { color:var(--atlas-muted); font-size:1rem; line-height:1.55; }
+.pair-intro p { margin:0; }
+.pair-picker { display:flex; flex-wrap:wrap; align-items:end; gap:14px 24px; margin:24px 0 32px; padding:18px 20px 20px; border-block:1px solid var(--atlas-rule); background:#f0f5f9; }
+.pair-picker label { display:grid; gap:6px; flex:1 1 200px; min-width:0; font-size:.91rem; font-weight:600; }
+.pair-picker select { width:100%; min-width:0; min-height:42px; background:white; border:1px solid #96afc2; border-radius:3px; padding:7px; color:var(--atlas-navy); font:400 1rem var(--sans); }
+.pair-picker button { background:white; color:var(--atlas-blue); border:1px solid #96afc2; border-radius:3px; padding:9px 14px; min-height:42px; font:600 .91rem var(--sans); cursor:pointer; }
+.pair-picker input { width:100%; min-width:0; border:1px solid #96afc2; border-radius:3px; height:42px; padding:7px 10px; background:white; font:400 1rem var(--sans); color:var(--atlas-navy); }
+.pair-picker #pair-submit { padding-inline:24px; background:#175b91; color:white; border-color:#175b91; }
+.pair-picker #pair-submit:hover { background:#104871; }
+#pair-message:empty { display:none; }
+.pair-picker { margin-bottom:10px; }
+#pair-report[hidden] { display:none!important; }
+.dossier-lead { max-width:83ch; margin:12px 0 4px; font:400 1.04rem/1.6 var(--sans); }
+.dossier-section { display:block; padding:22px 0 18px; border-bottom:1px solid var(--atlas-rule); }
+.dossier-section>h3 { margin:0 0 12px; font:600 1.22rem/1.35 var(--sans); color:var(--atlas-navy); }
+.dossier-section p { margin:8px 0; font:400 .96rem/1.55 var(--sans); }
+.dossier-section .assay { padding:0; border:0; }
+.dossier-section .assay h3 { font-size:1rem; }
+.dossier-table { max-width:100%; overflow-x:auto; }
+.dossier-table table { width:100%; border-collapse:collapse; font:400 .94rem/1.5 var(--sans); text-align:left; }
+.dossier-table th { font-weight:600; background:#edf3f8; }
+.dossier-table :is(td,th) { padding:9px 10px; border-bottom:1px solid #d8e3eb; vertical-align:top; }
+.dossier-table td { overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+.dossier-section .cite,.dossier-section a,.dossier-actions a { color:#195f98; }
+.dossier-refs { margin:0; padding-left:1.5em; line-height:1.65; }
+.strain-comparison { margin:14px 0 0; }
+.strain-comparison summary { color:var(--atlas-blue); font-weight:600; cursor:pointer; }
+.compare-axis { text-align:right; font-size:.84rem; color:var(--atlas-muted); }
+.compare-row { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(42px,1fr) 55px; align-items:center; gap:12px; padding:4px 8px; font-size:.87rem; }
+.compare-row.selected { background:#edf4fa; font-weight:600; }
+.compare-row span:last-child { text-align:right; font-variant-numeric:tabular-nums; }
+.compare-track { height:1px; background:#b9c9d4; position:relative; }
+.compare-track i { position:absolute; top:-3px; border-radius:50%; width:7px; height:7px; transform:translateX(-50%); background:#3a6891; }
+.dossier-actions { background:transparent; border:0; display:flex; gap:24px; align-items:center; flex-wrap:wrap; padding:20px 0; }
+.dossier-actions button { margin-left:auto; color:var(--atlas-blue); border:1px solid #819bb0; border-radius:3px; background:white; padding:9px 15px; font:600 .95rem var(--sans); cursor:pointer; }
+@media(max-width:800px) { .dossier-section { display:block; } .dossier-section>h3 { margin-bottom:12px; } .dossier-table table { min-width:430px; } }
+@media print { .dossier-actions { display:none!important; } }
+.pair-heading h2,#evidence .human-context h2 { color:var(--atlas-navy); margin:0; font:400 clamp(1.5rem,2.8vw,2.15rem)/1.24 Georgia,serif; letter-spacing:-.02em; }
+.pair-heading h2 span { color:var(--atlas-muted); }
+.pair-heading { border-bottom:2px solid #386992; padding-bottom:14px; }
+.finding { padding:22px 0; border-bottom:1px solid var(--atlas-rule); }
+.finding h3,.curve figcaption { margin:0 0 8px; color:var(--atlas-navy); font:600 1.12rem/1.4 var(--sans); }
+.finding p { margin:5px 0 13px; font:400 1rem/1.62 var(--sans); max-width:68ch; }
+.finding .setting,.pair-source,.curve p,.curve-key { font:400 .875rem/1.5 var(--sans); color:var(--atlas-muted); }
+.pair-source a,.human-context a,.companion-records a { color:var(--atlas-blue); text-decoration:underline; text-underline-offset:2px; }
+.assay { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:32px; }
+.curve { margin:0; padding:0 0 0 26px; border-left:1px solid var(--atlas-rule); }
+.curve svg { display:block; width:100%; max-height:235px; overflow:visible; }
+.curve svg text { font:12px var(--sans); fill:#425a6c; }
+.curve-grid line { stroke:#d5e0e8; }
+.curve polyline { fill:none; stroke-width:2.5; stroke-linejoin:round; }
+.curve .vehicle polyline { stroke:#627688; stroke-dasharray:5 4; }
+.curve .vehicle circle { fill:#627688; }
+.curve .treated polyline { stroke:#146da8; }
+.curve .treated circle { fill:#146da8; }
+.curve-key { display:flex; gap:12px; flex-wrap:wrap; margin:0 0 2px; }
+.curve-key span:before { content:""; display:inline-block; width:19px; vertical-align:middle; border-top:3px solid #146da8; margin-right:5px; }
+.curve-key span+span:before { border-top:2px dashed #627688; }
+.curve p { margin:4px 0 0; }
+.human-context { margin:28px 0; }
+.human-context>p { margin:8px 0 18px; max-width:78ch; }
+.human-context table { width:100%; border-collapse:collapse; text-align:left; font-size:.96rem; line-height:1.5; }
+.human-context th,.human-context td { padding:11px 14px; vertical-align:top; border-bottom:1px solid var(--atlas-rule); }
+.human-context thead { background:#edf3f8; }
+.human-context tbody th { font-weight:500; width:26%; }
+.human-context td:last-child { width:23%; }
+.db-measurements table { width:100%; border-collapse:collapse; text-align:left; font:400 .94rem/1.5 var(--sans); }
+.db-measurements :is(th,td) { border-bottom:1px solid var(--atlas-rule); padding:9px 7px; }
+.db-measurements th { background:#edf3f8; }
+.db-measurements td:nth-child(2) { font-variant-numeric:tabular-nums; }
+.db-measurements a { color:var(--atlas-blue); }
+.companion-records { margin:24px 0; border-block:1px solid var(--atlas-rule); padding:14px 0; }
+.companion-records summary { color:var(--atlas-blue); cursor:pointer; font-weight:600; }
+.companion-records ul { list-style:none; padding:0; }
+.companion-records li { padding:10px 0; border-bottom:1px solid var(--atlas-rule); }
+.companion-records p { margin:3px 0; }
+#evidence { --atlas-navy:#142f48; --atlas-blue:#135b8e; --atlas-muted:#425969; --atlas-rule:#d3e0e8; --sans:"Segoe UI","Helvetica Neue",sans-serif; max-width:1060px; }
+#evidence .pair-picker { gap:12px 20px; background:#edf5fa; margin:18px 0 23px; }
+.pair-heading { padding:18px 0 22px; border-bottom:2px solid #adc7d8; }
+.pair-heading.with-curve { display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); gap:clamp(20px,4vw,46px); align-items:center; }
+.pair-heading h2 { font-family:Georgia,"Times New Roman",serif; line-height:1.14; font-size:clamp(1.75rem,3.1vw,2.65rem); }
+.dossier-lead { max-width:76ch; font-size:1.08rem; line-height:1.65; color:#243e50; }
+.assay-figure { padding:15px 18px; background:#f5f8fa; border-radius:3px; }
+.assay-figure .curve { padding:0; border:0; }
+.assay-figure .curve figcaption { font-size:1.05rem; }
+.assay-figure .curve p,.assay-figure .data-download { font-size:.85rem; }
+.assay-figure .data-download { color:var(--atlas-blue); }
+.dossier-table table { font-size:.97rem; line-height:1.52; }
+.dossier-table th { color:#234759; background:#e9f1f5; }
+.dossier-table td { color:#223b4e; border-color:#e0e7eb; }
+.dossier-table .cite { display:inline-block; margin:1px 7px 1px 0; }
+#pair-report a,.source-record a { text-decoration:underline; text-decoration-color:#89adc6; text-underline-offset:3px; }
+.source-record { background:#f3f7f9; color:#18394d; margin:0; font:16px/1.55 "Segoe UI",sans-serif; }
+.source-record main { max-width:780px; margin:6vh auto; background:white; border-top:3px solid #246487; padding:clamp(18px,4vw,42px); }
+.source-record h1 { font:400 clamp(1.6rem,4vw,2.4rem) Georgia,serif; overflow-wrap:anywhere; }
+.source-record dl { display:grid; grid-template-columns:minmax(100px,30%) 1fr; }
+.source-record dt,.source-record dd { border-top:1px solid #d6e0e6; padding:9px 8px 9px 0; margin:0; overflow-wrap:anywhere; }
+.source-record dt { font-weight:600; }
+@media(max-width:740px) {
+  .pair-heading.with-curve { grid-template-columns:1fr; gap:13px; }
+  .dossier-table table,.dossier-table tbody,.dossier-table tr { display:block; min-width:0; }
+  .dossier-table thead { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
+  .dossier-table tr { padding:8px 0; border-top:1px solid #cad9e3; }
+  .dossier-table td { display:grid; grid-template-columns:minmax(85px,30%) 1fr; gap:12px; border:0; padding:4px 2px; }
+  .dossier-table td:before { content:attr(data-field); color:#496579; font-size:.85rem; font-weight:600; }
+}
+@media(max-width:740px) {
+  #project .overview-paths a+a { border-left:0; }
+  .assay { grid-template-columns:1fr; gap:18px; }
+  .curve { padding:0; border:0; }
+  .pair-picker { gap:10px; padding:14px; }
+  .human-context table,.human-context tbody,.human-context tr,.human-context th,.human-context td { display:block; width:auto!important; }
+  .human-context thead { display:none; }
+  .human-context tr { border-top:1px solid var(--atlas-rule); padding:9px 0; }
+  .human-context td,.human-context th { padding:4px 0; border:0; }
+}
+@media print {
+  body:has(#evidence:not([hidden])) :is(.top,.skip,footer,.pair-intro,.pair-picker) { display:none!important; }
+  body:has(#evidence:not([hidden])) :is(main.wrap,#evidence,#pair-report) { width:100%!important; max-width:none; margin:0; padding:0; display:block!important; }
+  #evidence .finding,#evidence tr,#evidence .curve { break-inside:avoid; }
+  #evidence .assay { display:grid; grid-template-columns:1fr 1fr; gap:18pt; }
+  #evidence .pair-heading:before { content:"ASD Drug–Microbiome Atlas  /  Pair evidence"; display:block; margin:0 0 12pt; color:#425a6c; }
+  #evidence .curve svg { max-height:155pt; }
+}
