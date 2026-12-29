@@ -55,7 +55,7 @@
       <dl class="study-facts">
         <div><a class="fact-link" href="#literature?topic=asd"><dt><svg viewBox="0 0 28 28"><path d="M5 6H3v18h16v-2M8 3h12l5 5v12H8zM19 3v6h6M12 12h9M12 16h6"/></svg>ASD microbiome studies</dt><dd>24</dd></a></div>
         <div><a class="fact-link" href="#models"><dt><svg viewBox="0 0 28 28"><g transform="rotate(-41 14 14)"><rect x="4" y="8" width="20" height="12" rx="6"/><path d="M2 14h2m20 0h2M8 6v2m6-3v3m6-2v2M8 20v2m6-2v3m6-3v2M9 13h.5m4 3h1m4-4h.5"/></g></svg>Bacterial strains</dt><dd id="strain-total">13</dd></a></div>
-        <div><a class="fact-link" href="#models?view=external"><dt><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="10.5"/><path d="m9 14 3.5 3.5 6-7"/></svg>External validation pairs</dt><dd id="external-total">102</dd></a></div>
+        <div><a class="fact-link" href="#models"><dt><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="10.5"/><path d="m9 14 3.5 3.5 6-7"/></svg>Screened compounds</dt><dd id="compound-total">6,102</dd></a></div>
         <div><a class="fact-link" href="#evidence?drug=Risperidone&amp;taxon=Roseburia%20intestinalis"><dt><svg viewBox="0 0 28 28"><path d="M3 3v21h22M6 19c4 0 6-1 8-6s4-7 11-7M6 20c5 0 7 0 10-3s4-3 9-3"/></svg>Growth assay pairs</dt><dd id="assay-total">12</dd></a></div>
       </dl>
       <div class="overview-lower">
@@ -98,7 +98,7 @@
       <header class="page-head">
         <div>
           <h1 id="models-title">Strain Models</h1>
-          <p class="page-lead">Ensemble machine-learning predictions, internal cross-validation, and independent external validation across 13 ASD-associated gut bacterial strains.</p>
+          <p class="page-lead">Ensemble machine-learning predictions and validation benchmarks across 13 ASD-associated gut bacterial strains.</p>
         </div>
         <div class="page-actions">
           <a id="model-explore-link" class="action-btn" href="#evidence">Open in Drug–Microbe Explorer →</a>
@@ -120,8 +120,7 @@
           </div>
           <div class="views" role="group" aria-label="Strain results">
             <button type="button" data-view="predictions" aria-pressed="true">Predictions</button>
-            <button type="button" data-view="internal" aria-pressed="false">Internal validation</button>
-            <button type="button" data-view="external" aria-pressed="false" hidden>External validation</button>
+            <button type="button" data-view="internal" aria-pressed="false">Validation</button>
           </div>
           <div id="content" class="surface"></div>
         </section>

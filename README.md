@@ -1,14 +1,14 @@
 # ASD Drug–Microbiome Atlas
 
-Interactive research companion for exploring drug–microbe interactions across gut bacterial strains associated with autism spectrum disorder (ASD).
+Interactive research companion for exploring drug–microbe interactions across gut bacterial strains associated with autism spectrum disorder (ASD): **[https://asd-drug-microbe-atlas.vercel.app/](https://asd-drug-microbe-atlas.vercel.app/)**
 
 ## Overview of the Web Portal
 
 The portal is a self-contained static web application organized into four main sections:
 
-1. **Overview (`#project`)**: Study summary metrics (`24` ASD microbiome studies, `13` modeled bacterial strains, `102` external validation pairs, `12` growth assay pairs), featured interaction examples, the study workflow figure, and a summary grid of all **13 Modeled ASD Strains**.
-2. **Drug–Microbe Explorer (`#evidence`)**: Query drug–bacterium pairs by species/strain and drug name or DrugBank accession (`DBxxxxx`). Integrates *in vitro* growth curves (`OD578`), ensemble model predictions, external database records (MASI 2.0, MDIPID), ASD clinical cohort observations, shareable deep links, and client-side A4 PDF dossier export.
-3. **Strain Models (`#models`)**: Browse per-strain ensemble machine-learning results across all 13 ASD-associated strains using drug descriptors, drug + microbial protein features, or the full-library DrugBank screen. Includes interactive ROC and Precision–Recall curves, confusion matrices, compound search/filtering, and CSV export.
+1. **Overview (`#project`)**: Study summary metrics (`24` ASD microbiome studies, `13` modeled bacterial strains, `6,102` screened compounds, `12` growth assay pairs), featured interaction examples, the study workflow figure, and a summary grid of all **13 Modeled ASD Strains**.
+2. **Drug–Microbe Explorer (`#evidence`)**: Query drug–bacterium pairs by species/strain and drug name or DrugBank accession (`DBxxxxx`). Integrates *in vitro* growth curves (`OD578`), ensemble model predictions and validation records, external database records (MASI 2.0, MDIPID), ASD clinical cohort observations, shareable deep links, and client-side A4 PDF dossier export.
+3. **Strain Models (`#models`)**: Browse per-strain ensemble machine-learning predictions and validation benchmarks across all 13 ASD-associated strains using drug descriptors, drug + microbial protein features, or the full-library DrugBank screen. Includes interactive ROC and Precision–Recall curves, confusion matrices, compound search/filtering, and CSV export.
 4. **Literature & Cohorts (`#literature`)**: Filter and search 31 curated publications alongside human and community ASD cohort findings, with a combined PubMed query builder.
 
 ## Running Locally

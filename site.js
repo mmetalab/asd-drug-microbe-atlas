@@ -19,28 +19,16 @@ const featureLabels = {
   rerun: "Full-library screen (drug features)",
 };
 
-function externalFeatures() {
-  const external = study.strains[data.strains[state.strain].name].external;
-  return ["drug", "protein"].filter((feature) => external[feature]?.rows.length);
-}
-
 function orderedStrains() {
   return data.strains.map((strain, index) => ({
     strain, index,
-    externalCount: study.strains[strain.name].external.drug?.rows.length ||
-      study.strains[strain.name].external.protein?.rows.length || 0,
-  })).sort((a, b) => b.externalCount - a.externalCount || a.strain.name.localeCompare(b.strain.name));
-}
-
-function selectedExternalFeature(available = externalFeatures()) {
-  return available.includes(state.feature) ? state.feature : available[0];
+  })).sort((a, b) => a.strain.name.localeCompare(b.strain.name));
 }
 
 function selectedSource() {
   const strain = data.strains[state.strain];
   const archived = study.strains[strain.name];
   if (state.view === "internal") return strain.internal;
-  if (state.view === "external") return archived.external[selectedExternalFeature()];
   return state.feature === "rerun" ? strain.predictions : archived.predictions[state.feature];
 }
 
@@ -71,9 +59,8 @@ function syncStrain(taxon) {
   }
   const z = study.strains[activeTaxon];
   const candidates = new Set([...z.predictions.drug, ...z.predictions.protein].map(r => r[0])).size;
-  const internalCount = data.strains[state.strain].internal?.rows?.length || 0;
-  const external = new Set(externalFeatures().flatMap(k => z.external[k].rows.map(r => r[0]))).size;
-  get("strain-summary").textContent = candidates + " candidate compounds · " + internalCount + " internal CV records" + (external ? " · " + external + " external validation pairs" : "");
+  const validationCount = data.strains[state.strain].internal?.rows?.length || 0;
+  get("strain-summary").textContent = candidates + " candidate compounds · " + validationCount + " validation records";
   get("strain-name").innerHTML = nameMarkup(activeTaxon);
   get("app").hidden = false;
   setView(state.view);
@@ -155,24 +142,20 @@ function validationChart(set) {
 }
 
 function setView(name) {
-  const available = externalFeatures();
-  if (name === "external" && !available.length) name = "predictions";
-  const feature = name === "external" ? selectedExternalFeature(available) : state.feature;
-  if (name === "external" && state.feature !== "rerun") state.feature = feature;
+  if (!["predictions", "internal"].includes(name)) name = "internal";
   state.view = name;
   state.query = "";
   state.filter = "";
   state.page = 0;
   document.querySelectorAll("[data-view]").forEach((button) => {
-    button.hidden = button.dataset.view === "external" && !available.length;
     button.setAttribute("aria-pressed", button.dataset.view === name);
   });
   const isPrediction = name === "predictions";
   const isRerun = isPrediction && state.feature === "rerun";
   const picker = get("feature");
-  picker.replaceChildren(...(name === "external" ? available : ["drug", "protein", ...(isPrediction ? ["rerun"] : [])])
+  picker.replaceChildren(...(["drug", "protein", ...(isPrediction ? ["rerun"] : [])])
     .map((key) => new Option(featureLabels[key], key)));
-  picker.value = feature;
+  picker.value = state.feature;
   get("feature-control").hidden = name === "internal";
   get("fixed-feature").hidden = name !== "internal";
   const source = selectedSource();
@@ -255,10 +238,9 @@ function saveRecords() {
     return '"' + (/^[=+@-]/.test(s) ? "'" : "") + s.replace(/"/g, '""') + '"';
   };
   const strain = data.strains[state.strain].name;
-  const source = state.view === "internal" ? "internal_validation" : state.view === "external" ? "external_validation"
+  const source = state.view === "internal" ? "validation"
     : state.feature === "rerun" ? "full_screen_rerun" : "candidate_screen";
-  const selectedFeature = state.view === "external" ? selectedExternalFeature() : state.feature;
-  const feature = state.view !== "internal" && selectedFeature === "protein" ? "drug_plus_protein" : "drug";
+  const feature = state.view !== "internal" && state.feature === "protein" ? "drug_plus_protein" : "drug";
   const header = "drugbank_id,drug_name,model_score,predicted_label" + (isValidation ? ",observed_label" : "") + ",strain,source,features";
   const rows = filteredRows().map((row) => [row[0], compoundName(row), ...row.slice(2), strain, source, feature].map(csvEscape).join(","));
   const url = URL.createObjectURL(new Blob([header + "\r\n" + rows.join("\r\n")], { type: "text/csv;charset=utf-8" }));
@@ -273,7 +255,7 @@ const rankedStrains = orderedStrains();
 const taxonSelect = get("pair-taxon");
 const modelStrainSelect = get("model-strain");
 if (modelStrainSelect) {
-  modelStrainSelect.append(...rankedStrains.map(x => new Option(x.strain.name + (x.externalCount ? " (" + x.externalCount + " ext.)" : ""), x.strain.name)));
+  modelStrainSelect.append(...rankedStrains.map(x => new Option(x.strain.name, x.strain.name)));
   modelStrainSelect.addEventListener("change", (event) => {
     syncStrain(event.target.value);
   });
@@ -282,7 +264,7 @@ const strainPills = get("strain-pills");
 if (strainPills) {
   strainPills.innerHTML = rankedStrains.map(x =>
     '<button type="button" class="strain-pill" data-strain="' + esc(x.strain.name) + '" aria-pressed="false">' +
-    nameMarkup(x.strain.name) + (x.externalCount ? ' <span class="pill-count">' + x.externalCount + ' ext.</span>' : '') +
+    nameMarkup(x.strain.name) +
     '</button>'
   ).join("");
   strainPills.addEventListener("click", (event) => {
@@ -296,20 +278,19 @@ if (overviewStrainGrid) {
     const name = x.strain.name;
     const z = study.strains[name];
     const candidates = new Set([...z.predictions.drug, ...z.predictions.protein].map(r => r[0])).size;
-    const intRoc = x.strain.internal?.roc != null ? x.strain.internal.roc.toFixed(3) : "—";
-    const extRocVal = z.external.drug?.roc ?? z.external.protein?.roc;
-    const extBadge = x.externalCount
-      ? '<span class="strain-badge validated">' + x.externalCount + ' external pairs' + (extRocVal != null ? ' · AUC ' + extRocVal.toFixed(2) : '') + '</span>'
-      : '<span class="strain-badge">Internal CV</span>';
-    return '<article class="strain-card"><div class="strain-card-top"><h3 class="strain-card-title">' + nameMarkup(name) + '</h3>' + extBadge + '</div>' +
-      '<p class="strain-card-stats"><span><strong>' + fmt(candidates) + '</strong> candidates</span><span>·</span><span>Internal ROC-AUC <strong>' + intRoc + '</strong></span></p>' +
+    const valRoc = x.strain.internal?.roc != null ? x.strain.internal.roc.toFixed(3) : "—";
+    const valAp = x.strain.internal?.ap != null ? x.strain.internal.ap.toFixed(3) : null;
+    const valBadge = valAp
+      ? '<span class="strain-badge validated">PR-AUC ' + valAp + '</span>'
+      : '<span class="strain-badge">Validation</span>';
+    return '<article class="strain-card"><div class="strain-card-top"><h3 class="strain-card-title">' + nameMarkup(name) + '</h3>' + valBadge + '</div>' +
+      '<p class="strain-card-stats"><span><strong>' + fmt(candidates) + '</strong> candidates</span><span>·</span><span>ROC-AUC <strong>' + valRoc + '</strong></span></p>' +
       '<div class="strain-card-links"><a href="#models?' + new URLSearchParams({ strain: name }) + '">Model benchmark →</a>' +
       '<a href="#evidence?' + new URLSearchParams({ taxon: name }) + '">Explore pairs →</a></div></article>';
   }).join("");
 }
 for (const [title, list] of [
-  ["With external validation", rankedStrains.filter(x => x.externalCount).map(x => x.strain.name)],
-  ["Other study strains", rankedStrains.filter(x => !x.externalCount).map(x => x.strain.name)],
+  ["Modeled ASD study strains", rankedStrains.map(x => x.strain.name)],
   ["Additional database taxa", window.pairDossier.strains.filter(s => !study.strains[s])]
 ]) {
   if (!list.length) continue;
@@ -319,7 +300,8 @@ for (const [title, list] of [
   taxonSelect.append(group);
 }
 get("strain-total").textContent = rankedStrains.length;
-get("external-total").textContent = rankedStrains.reduce((n,x)=>n+x.externalCount,0);
+const compoundTotal = get("compound-total");
+if (compoundTotal) compoundTotal.textContent = fmt(data.strains[0]?.predictions?.length || 6102);
 get("assay-total").textContent = new Set(window.evidenceRegister.filter(r=>r.kind==="Atlas assay").map(r=>r.drug+"|"+r.taxon)).size;
 get("feature").addEventListener("change", (event) => {
   state.feature = event.target.value;
@@ -356,8 +338,10 @@ function route() {
     const params = new URLSearchParams(activeQuery);
     const reqStrain = params.get("strain") || params.get("taxon");
     const reqView = params.get("view");
-    if (reqView && ["predictions", "internal", "external"].includes(reqView)) {
-      state.view = reqView;
+    if (reqView === "predictions") {
+      state.view = "predictions";
+    } else if (reqView === "internal" || reqView === "validation" || reqView === "external") {
+      state.view = "internal";
     }
     syncStrain(reqStrain || data.strains[state.strain].name);
   }

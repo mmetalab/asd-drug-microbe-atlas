@@ -8,7 +8,7 @@
   for(const r of Object.values(a.drugs))named(r[0],r[3]);
   for(const s of atlas.strains){
     const z=study.strains[s.name];
-    for(const r of [...z.predictions.drug,...z.predictions.protein,...s.internal.rows,...(z.external.drug?.rows||[]),...(z.external.protein?.rows||[])])named(r[1],r[0]);
+    for(const r of [...z.predictions.drug,...z.predictions.protein,...s.internal.rows])named(r[1],r[0]);
   }
   for(const [id,n] of Object.entries(study.names))named(n,id);
   for(const r of window.evidenceRegister.filter(r=>r.kind==="Atlas assay"))named(r.drug);
@@ -67,21 +67,13 @@
     const project=[];
     if(model){
       const vals=[["prediction","Candidate screen"],["rerun","Full-library screen"]].flatMap(([k,n])=>model[k].map(r=>[n,r.feature==="rerun"?"Drug features":window.atlasPairReport.featureNames[r.feature],r.score.toFixed(3),r.predicted]));
-      const observed=[["external","External validation"],["internal","Internal validation"]].flatMap(([k,n])=>model[k].map(r=>[n,window.atlasPairReport.featureNames[r.feature],r.score.toFixed(3),r.predicted,r.observed]));
+      const observed=[["internal","Validation"]].flatMap(([k,n])=>model[k].map(r=>[n,window.atlasPairReport.featureNames[r.feature],r.score.toFixed(3),r.predicted,r.observed]));
       if(vals.length)project.push(tbl(["Screen","Features","Model score","Predicted class"],vals,[.27,.28,.17,.28]));
       if(!lead&&(vals.length||observed.length)){
         const classes=[...new Set([...vals,...observed].map(r=>r[3]))];
         lead=classes.length>1?"The model runs gave different interaction classifications for this pair.":classes[0]==="Interaction"?"The model classified this pair as interacting.":"The model classified this pair as having no detectable effect.";
       }
       if(observed.length)model.validationBlock=tbl(["Validation set","Features","Score","Predicted class","Measured class"],observed,[.22,.21,.12,.23,.22]);
-    }
-    if(model?.external.length && !assay){
-      const ext=model.external;
-      const observed=ext[0].observed==="Interaction"?"an interaction":"no detectable effect";
-      const correct=ext.filter(r=>r.agreement).length;
-      const comparison=correct===ext.length?(correct===1?"The prediction matched":"Both predictions matched"):
-        correct===0?(ext.length===1?"The prediction differed from":"Both predictions differed from"):"One of the two predictions matched";
-      lead="The external screen found "+observed+". "+comparison+" the observed result.";
     }
     if(assay)sec("Culture assay",[{type:"assay",value:assay.result,record:assay}]);
     sec("Model predictions",project);

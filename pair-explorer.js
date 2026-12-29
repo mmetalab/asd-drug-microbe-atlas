@@ -6,7 +6,7 @@
   const species = taxon => taxon.split(" ").slice(0, 2).join(" ");
   const drugInput = document.getElementById("pair-drug"), taxonInput = document.getElementById("pair-taxon");
   const report = document.getElementById("pair-report");
-  const def = {drug: "Amoxicillin", taxon: "Bacteroides uniformis"};
+  const def = {drug: "Carbenicillin", taxon: "Bacteroides xylanisolvens"};
   const esc = x => String(x??"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
   let download;
   const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
@@ -23,8 +23,8 @@
   }
   function featuredPairs(){
     const examples=[
-      ["Amoxicillin","Bacteroides uniformis","External validation"],
       ["Carbenicillin","Bacteroides xylanisolvens","Model prediction and growth assay"],
+      ["Buclizine","Collinsella aerofaciens","Model prediction and growth assay"],
       ["Risperidone","Roseburia intestinalis","Growth assay and ASD studies"]
     ];
     document.getElementById("featured-pairs").innerHTML=examples.map(([drug,taxon,tag])=>{
@@ -35,7 +35,8 @@
         const series=curves(record), end=Math.max(...series.flat().map(p=>p[0])),peak=Math.max(...series.flat().map(p=>p[1]));
         art=series.map((line,i)=>'<polyline fill="none" stroke="'+(i?"#ff8049":"#175cf2")+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="'+line.map(p=> (2+p[0]/end*86)+","+(42-p[1]/peak*37)).join(" ")+'"/>').join("");
       }else{
-        art=doc.sections.find(s=>s.title==="Model validation").blocks[0].rows.filter(r=>r[0]==="External validation").map((r,i)=>
+        const valRows=doc.sections.find(s=>s.title==="Model validation"||s.title==="Model predictions")?.blocks[0]?.rows||[];
+        art=valRows.slice(0,2).map((r,i)=>
           '<rect x="2" width="86" y="'+(10+i*16)+'" height="9" rx="2" fill="#eaf1ff"/><rect x="2" width="'+(86*Number(r[2]))+'" y="'+(10+i*16)+'" height="9" rx="2" fill="'+(i?"#23b6ee":"#175cf2")+'"/>').join("");
       }
       return '<a class="example" href="'+esc(page(drug,taxon))+'"><svg aria-hidden="true" viewBox="0 0 90 46">'+art+'</svg><span><strong>'+esc(drug)+' <span>×</span> '+nameMarkup(taxon)+'</strong><small>'+tag+'</small></span><span aria-hidden="true">→</span></a>';
